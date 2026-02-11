@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un Momento Mágico para Popich ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(-45deg, #7400b8, #6930c3, #5390d9, #48bfe3);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+        text-align: center;
+        margin: 0;
+    }
+
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    #start {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(15px);
+        color: white;
+        z-index: 100;
+        transition: 1s;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 50px;
+        border-radius: 40px;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+        max-width: 85%;
+        z-index: 10;
+    }
+
+    h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 65px;
+        color: #fff;
+        text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 35px;
+    }
+
+    button {
+        padding: 18px 45px;
+        font-size: 20px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: .3s;
+        font-weight: 600;
+    }
+
+    #start-btn { background: #ff4e8a; color: white; box-shadow: 0 0 20px #ff4e8a; }
+
+    #yes { 
+        background: white; 
+        color: #7400b8;
+        animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    #no { background: #5a189a; color: white; position: relative; }
+
+    /* Estrellitas mágicas */
+    .sparkle {
+        position: absolute;
+        background: white;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        pointer-events: none;
+        box-shadow: 0 0 10px white;
+    }
+
+    .heart-float {
+        position: absolute;
+        animation: floatUp 5s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="start">
+    <h1 style="font-size: 45px;">Érase una vez una historia para Popich...</h1>
+    <button id="start-btn" onclick="comenzarMagia()">Entrar al cuento 🏰</button>
+</div>
+
+<div class="container" id="main">
+    <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+    <div class="buttons">
+        <button id="yes">¡Sí! ✨</button>
+        <button id="no">No Puto</button>
+    </div>
+</div>
+
+<iframe id="disneyMusic" width="0" height="0" src="https://www.youtube.com/embed/videoseries?list=PLfN_l32_fC0TfO6l-8_T6M-f-DizpG_pE&autoplay=1" frameborder="0" allow="autoplay"></iframe>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const main = document.getElementById("main");
+let escala = 1;
+
+function comenzarMagia() {
+    document.getElementById("start").style.opacity = "0";
+    setTimeout(() => document.getElementById("start").style.display = "none", 1000);
+    // Nota: El iframe de YouTube intentará reproducir solo si el navegador lo permite tras el click.
+}
+
+/* Efecto de polvo de hadas al mover el ratón */
+document.addEventListener('mousemove', (e) => {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = e.pageX + 'px';
+    sparkle.style.top = e.pageY + 'px';
+    document.body.appendChild(sparkle);
+    
+    setTimeout(() => {
+        sparkle.style.opacity = '0';
+        setTimeout(() => sparkle.remove(), 500);
+    }, 500);
+});
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    escala += 0.25;
+    yesBtn.style.transform = `scale(${escala})`;
+});
+
+yesBtn.addEventListener("click", () => {
+    const startDate = new Date("2025-04-12"); 
+    const today = new Date();
+    const diffDays = Math.ceil(Math.abs(today - startDate) / (1000 * 60 * 60 * 24)); 
+
+    main.innerHTML = `
+        <h1 style="font-size: 60px;">¡Sabia que ibas a decir que si! 👑</h1>
+        <p style="color: white; font-size: 22px; font-weight: 300;">Nuestro amor lleva </p>
+        <div style="font-size: 45px; color: gold; margin: 20px 0;">✨ ${diffDays} Días  ✨</div>
+        <p style="color: white; font-size: 20px;">Te amo, Popich.</p>
+    `;
+    lanzarMagiaFinal();
+});
+
+/* Lluvia de elementos mágicos */
+setInterval(() => {
+    const item = document.createElement("div");
+    item.className = "heart-float";
+    const icons = ["✨", "💖", "🏰", "🌹", "👑", "🌟"];
+    item.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (Math.random() * 25 + 20) + "px";
+    item.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(item);
+    setTimeout(() => item.remove(), 5000);
+}, 300);
+
+function lanzarMagiaFinal() {
+    // Explosión de brillo dorado
+    for (let i = 0; i < 150; i++) {
+        const p = document.createElement("div");
+        p.style.position = "fixed";
+        p.style.width = "5px";
+        p.style.height = "5px";
+        p.style.background = "gold";
+        p.style.left = "50vw";
+        p.style.top = "50vh";
+        p.style.borderRadius = "50%";
+        p.style.boxShadow = "0 0 10px gold";
+        document.body.appendChild(p);
+        
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 10 + 5;
+        
+        p.animate([
+            { transform: 'translate(0, 0)', opacity: 1 },
+            { transform: `translate(${Math.cos(angle) * 500}px, ${Math.sin(angle) * 500}px)`, opacity: 0 }
+        ], { duration: 2000, easing: 'ease-out' });
+        
+        setTimeout(() => p.remove(), 2000);
+    }
+}
+</script>
+
+</body>
+</html>
